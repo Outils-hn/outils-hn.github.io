@@ -586,32 +586,14 @@ function rendreApplis() {
     // Style « plan » : numero d'usage (01 = le plus utilise) et ligne de cotation portant le role de l'appli
     return `<a class="carte ${cls}" href="${a.url}" style="--c:${a.couleur}">${logo(a, cls)}<span class="corps"><span class="rang" title="Classement d'usage">0${rang}</span><span class="tete"><span class="nom">${esc(a.nom)}</span>${cls === "grande" ? "" : ver + enCours + moi}</span><p class="texte">${esc(a.texte)}</p>${cls === "grande" ? faits : ""}<span class="cote"><i></i><b>${esc(a.role)}</b></span></span></a>`;
   };
-  // Les autres : une simple ligne (logo, nom, version)
-  const ligne = (a) => `<a class="carte lien" href="${a.url}" style="--c:${a.couleur}">${logo(a, "mini")}<span class="nom">${esc(a.nom)}</span>${signaux(a)}</a>`;
+  // Les autres : une carte compacte (logo, nom, role, texte)
+  const ligne = (a) => `<a class="carte petite compact" href="${a.url}" style="--c:${a.couleur}">${logo(a, "petite")}<span class="corps"><span class="tete"><span class="nom">${esc(a.nom)}</span>${signaux(a)}</span><span class="role">${esc(a.role)}</span><p class="texte">${esc(a.texte)}</p></span></a>`;
   const [jour, parfois, rare] = NIVEAUX.map((n) => n.noms.map(trouver).filter(Boolean));
   const groupe = (titre, liste) => liste.length ? `<h3 class="niveau">${titre}</h3><div class="lignes">${liste.map(ligne).join("")}</div>` : "";
   $("#grille").innerHTML = (jour.length ? `<div class="quotidien">${carte(jour[0], "grande", 1)}<div class="pile">${jour.slice(1).map((a, i) => carte(a, "petite", i + 2)).join("")}</div></div>` : "")
     + groupe(NIVEAUX[1].titre, parfois) + groupe(NIVEAUX[2].titre, rare);
-  calerSurGrille();
 }
 
-// Cale les logos des lignes sur le quadrillage de 24 px du fond : on ajoute au titre de groupe juste l'espace qui manque.
-const PAS = 24;
-function calerSurGrille() {
-  const zone = document.querySelector("#applis"); if (!zone) return;
-  const origine = zone.getBoundingClientRect().top + zone.clientTop;
-  for (const bloc of zone.querySelectorAll(".lignes")) {
-    const titre = bloc.previousElementSibling, logo = bloc.querySelector(".logo");
-    if (!titre || !logo) continue;
-    titre.style.marginTop = "";
-    const reste = (logo.getBoundingClientRect().top - origine) % PAS;
-    const manque = (PAS - Math.round(reste)) % PAS;
-    if (manque) titre.style.marginTop = `${parseFloat(getComputedStyle(titre).marginTop) + manque}px`;
-  }
-}
-let minuterieCalage;
-window.addEventListener("resize", () => { clearTimeout(minuterieCalage); minuterieCalage = setTimeout(calerSurGrille, 120); });
-document.fonts?.ready.then(calerSurGrille);
 
 function rendreRetours() {
   const liste = $("#liste");

@@ -11,7 +11,7 @@
   try { if ((localStorage.getItem("outils-theme") || localStorage.getItem("accueil-theme")) === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
 </script>
 <link rel="preload" href="fonts/Geist-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2.51">
+<link rel="stylesheet" href="styles.css?v=2.52">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -44,7 +44,7 @@
   <section id="apercu" aria-labelledby="t-apercu" hidden>
     <div class="ap-tete">
       <p class="ap-sur">Bureau d'études façade</p>
-      <h2 id="t-apercu">Les outils du bureau d'études</h2>
+      <h2 id="t-apercu">Les outils du <em>bureau d'études</em></h2>
       <p class="ap-lead" id="apLead"></p>
       <div class="ap-actions" id="apActions"></div>
     </div>
@@ -58,14 +58,14 @@
 
   <section id="applis" aria-labelledby="t-applis">
     <div class="titre">
-      <h2 id="t-applis">Les outils du bureau d'études</h2>
+      <h2 id="t-applis">Les outils du <em>bureau d'études</em></h2>
     </div>
     <div id="grille"></div>
   </section>
 
   <section id="tableau" aria-labelledby="t-tableau" hidden>
     <div class="titre">
-      <h2 id="t-tableau">Tableau de bord</h2>
+      <h2 id="t-tableau">Tableau de <em>bord</em></h2>
       <p>La gestion des applis au même endroit. Ce que tu vois dépend de ton rôle.</p>
     </div>
     <div id="blocStats" class="gestion-bloc" hidden>
@@ -118,7 +118,7 @@
   <section id="retours" aria-labelledby="t-retours" hidden>
     <div class="titre ligne">
       <div>
-        <h2 id="t-retours">Idées &amp; bugs</h2>
+        <h2 id="t-retours">Idées &amp; <em>bugs</em></h2>
         <p id="resume">Chargement…</p>
       </div>
       <button class="btn primaire" id="nouveauBtn" type="button">+ Nouvelle idée ou bug</button>
@@ -149,7 +149,7 @@
   <section id="nouveautes" aria-labelledby="t-nouveautes" hidden>
     <div class="titre ligne">
       <div>
-        <h2 id="t-nouveautes">Nouveautés</h2>
+        <h2 id="t-nouveautes"><em>Nouveautés</em></h2>
         <p id="resumeNouveautes">Chargement…</p>
       </div>
       <select id="fAppNouveautes" class="champ" aria-label="Filtrer par appli"><option value="toutes">Toutes les applis</option></select>
@@ -160,7 +160,7 @@
 </main>
 
 <footer>
-  Accueil v2.51 · <button type="button" id="aproposBtn">À propos</button> · 2026
+  Accueil v2.52 · <button type="button" id="aproposBtn">À propos</button> · 2026
 </footer>
 
 <!-- Nouveau retour -->
@@ -293,6 +293,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="js/app.js?v=2.51"></script>
+<script type="module" src="js/app.js?v=2.52"></script>
 </body>
 </html>
