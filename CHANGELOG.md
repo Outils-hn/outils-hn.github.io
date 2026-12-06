@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.53 — 6 décembre 2026
+
+- Nouveauté : le fond brossé de l'Accueil est plus discret et régulier, il n'apparaît plus comme une bande au milieu de la page.
+
 ## 2.52 — 6 décembre 2026
 
 - Nouveauté : nouveau style pour l'Accueil : fond acier brossé, cartes en verre, titres en serif et touche orange, en mode clair comme en mode sombre.
