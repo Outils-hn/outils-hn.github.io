@@ -472,3 +472,6 @@ body::after { background-size: 100% 100%, 100% 100%; animation: none; mix-blend-
 
 /* 2.54 : le brossé est une petite tuile qui se répète (au lieu d'une grande image étirée, que certains écrans découpaient en bande) */
 body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.7' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .72 0 0 0 0 .78 0 0 0 0 .86 0 0 0 1.1 -.4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 512px 512px repeat; }
+
+/* 2.55 : points de soudure animes dans le fond (js/soudure.js) */
+#soudure { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
