@@ -469,3 +469,6 @@ body::before, body::after { position: fixed; height: 100vh; -webkit-mask-image: 
 :root.dark { --bruit: .22; --lueur1: rgb(255 150 80 / .1); --lueur2: rgb(120 170 255 / .06); }
 body::after { background-size: 100% 100%, 100% 100%; animation: none; mix-blend-mode: normal; background: radial-gradient(ellipse 70% 45% at 15% 0%, var(--lueur1), transparent 70%), radial-gradient(ellipse 60% 40% at 90% 0%, var(--lueur2), transparent 70%); }
 :root:not(.dark) body::after { mix-blend-mode: normal; opacity: 1; }
+
+/* 2.54 : le brossé est une petite tuile qui se répète (au lieu d'une grande image étirée, que certains écrans découpaient en bande) */
+body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.7' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .72 0 0 0 0 .78 0 0 0 0 .86 0 0 0 1.1 -.4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 512px 512px repeat; }
