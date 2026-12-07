@@ -481,3 +481,14 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 #applis .lignes > * { flex: 1 1 300px; max-width: calc((100% - 28px) / 3); }
 @media (max-width: 980px) { #applis .lignes > * { max-width: calc((100% - 14px) / 2); } }
 @media (max-width: 640px) { #applis .lignes > * { max-width: 100%; } }
+
+/* 2.57 : carte Check remplie (points de l'appli) + mode clair « acier clair » */
+.carte .pts { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--ink); }
+.carte .pts li { position: relative; padding-left: 18px; }
+.carte .pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 2px; border-radius: 1px; background: var(--c); }
+.carte .faits { margin-top: auto; padding-top: 18px; margin-bottom: 18px; }
+.carte .fait.ver b { font-size: 18px; line-height: 28px; }
+:root:not(.dark) { --bg: #E8EBEF; --card: #F7F8F9; --muted-bg: #DDE1E6; --line: rgb(31 38 50 / .13); --verre: rgb(255 255 255 / .5); --verre-bord: rgb(31 38 50 / .13);
+  --bruit: .3; --lueur1: rgb(255 140 60 / .3); --lueur2: rgb(110 150 220 / .16); --halo: rgb(232 89 12 / .35); }
+:root:not(.dark) body { background-image: linear-gradient(#D9DEE4, var(--bg) 640px); background-repeat: no-repeat; }
+:root:not(.dark) .carte, :root:not(.dark) .panel, :root:not(.dark) .ap-etapes li, :root:not(.dark) .ap-carte { box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 8px 24px -16px rgb(31 38 50 / .25); }

@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.57 — 7 décembre 2026
+
+- Nouveauté : la grande carte Check de l'Accueil affiche ses points forts ; le mode clair prend un style « acier clair » avec un brossé plus visible.
+
 ## 2.56 — 7 décembre 2026
 
 - Nouveauté : sur l'Accueil, les cartes « Autres outils » reviennent à nom, version et sous-titre (sans description), et la dernière ligne est centrée.
