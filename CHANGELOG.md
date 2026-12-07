@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.56 — 7 décembre 2026
+
+- Nouveauté : sur l'Accueil, les cartes « Autres outils » reviennent à nom, version et sous-titre (sans description), et la dernière ligne est centrée.
+
 ## 2.55 — 6 décembre 2026
 
 - Nouveauté : dans le fond de l'Accueil, des points de soudure s'allument de temps en temps, avec une petite gerbe d'étincelles (coupé si les animations sont réduites dans le système).

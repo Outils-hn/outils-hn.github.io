@@ -587,7 +587,7 @@ function rendreApplis() {
     return `<a class="carte ${cls}" href="${a.url}" style="--c:${a.couleur}">${logo(a, cls)}<span class="corps"><span class="rang" title="Classement d'usage">0${rang}</span><span class="tete"><span class="nom">${esc(a.nom)}</span>${cls === "grande" ? "" : ver + enCours + moi}</span><p class="texte">${esc(a.texte)}</p>${cls === "grande" ? faits : ""}<span class="cote"><i></i><b>${esc(a.role)}</b></span></span></a>`;
   };
   // Les autres : une carte compacte (logo, nom, role, texte)
-  const ligne = (a) => `<a class="carte petite compact" href="${a.url}" style="--c:${a.couleur}">${logo(a, "petite")}<span class="corps"><span class="tete"><span class="nom">${esc(a.nom)}</span>${signaux(a)}</span><span class="role">${esc(a.role)}</span><p class="texte">${esc(a.texte)}</p></span></a>`;
+  const ligne = (a) => `<a class="carte petite compact" href="${a.url}" style="--c:${a.couleur}">${logo(a, "petite")}<span class="corps"><span class="tete"><span class="nom">${esc(a.nom)}</span>${signaux(a)}</span><span class="role">${esc(a.role)}</span></span></a>`;
   const [jour, parfois, rare] = NIVEAUX.map((n) => n.noms.map(trouver).filter(Boolean));
   const groupe = (titre, liste) => liste.length ? `<h3 class="niveau">${titre}</h3><div class="lignes">${liste.map(ligne).join("")}</div>` : "";
   $("#grille").innerHTML = (jour.length ? `<div class="quotidien">${carte(jour[0], "grande", 1)}<div class="pile">${jour.slice(1).map((a, i) => carte(a, "petite", i + 2)).join("")}</div></div>` : "")
