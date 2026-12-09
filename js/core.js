@@ -6,7 +6,7 @@ export const BASE_KEY =
   "sb_publishable_yEWGxFFSLTE1lJRXnFUmpg_dMwa6LxW";
 
 /** Les applis de la famille, dans l'ordre alphabetique (meme liste que les selecteurs).
- *  apercu: true (Repère pour l'instant) = appli en preparation, visible seulement pour le concepteur (voir « apercu » dans app.js). */
+ *  apercu: true (aucune pour l'instant) = appli en preparation, visible seulement pour le concepteur (voir « apercu » dans app.js). */
 export const APPLIS = [
   { nom: "Access", role: "Annuaire fournisseurs", url: "https://outils-hn.github.io/Access/", couleur: "#C2255C",
     texte: "Sites des fournisseurs, par domaine.", points: ["Liens vers les sites et portails CAO des fournisseurs", "Classés par domaine", "Identifiants du bureau à portée de clic"] },
@@ -26,8 +26,8 @@ export const APPLIS = [
     texte: "Poids des éléments de façade à partir de leurs composants.", points: ["Poids d'un élément à partir de ses composants", "Bibliothèque de matériaux commune", "Listes de livraison avec poids total"] },
   { nom: "Membrane", role: "Étanchéité", url: "https://outils-hn.github.io/Membrane/", couleur: "#B45309",
     texte: "Membranes d'étanchéité en tronçons, avec bon de commande.", points: ["Membranes découpées en tronçons", "Quantités de colle", "Bon de commande"] },
-  { nom: "Repère", role: "Synoptique des plans", url: "https://outils-hn.github.io/repere/", couleur: "#C026D3", apercu: true,
-    texte: "Colorier les pièces d'un plan PDF par tâche, sans réimprimer.", points: ["Clic dans une pièce pour la colorier", "Une couleur par tâche, compteur et « ce qui reste »", "Le PDF reste sur ton ordinateur"] },
+  { nom: "Repère", role: "Synoptique des plans", url: "https://outils-hn.github.io/repere/", couleur: "#C026D3",
+    texte: "Colorier les pièces d'un plan PDF par tâche, sans réimprimer.", points: ["Une couleur par tâche, d'un clic dans la pièce", "« Ce qui reste » pour ne rien oublier", "Partagé avec l'équipe, le PDF reste sur ton poste"] },
   { nom: "Strate", role: "Épaisseurs d'isolation", url: "https://outils-hn.github.io/Strate/", couleur: "#D4A20B",
     texte: "Combinaisons de panneaux isolants pour l'épaisseur voulue.", points: ["Combinaisons de panneaux isolants", "Pour atteindre l'épaisseur dessinée", "Catalogue commun"] },
   { nom: "Trame", role: "Répartition de perçages", url: "https://outils-hn.github.io/Trame/", couleur: "#0E9F6E",

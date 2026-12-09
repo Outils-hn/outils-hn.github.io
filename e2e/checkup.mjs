@@ -149,8 +149,8 @@ const axe = async (p, nom) => {
 try {
   let p = await page();
   await p.goto(URL0); await p.waitForLoadState("networkidle"); await p.waitForTimeout(400);
-  ok((await p.locator(".carte").count()) === 11, "11 applis sur l'accueil");
-  ok((await p.locator(".carte .nom").allTextContents()).join(",") === "Check,Index,Access,Trame,Linear,Format,Joint,Masse,Membrane,Strate,Maquette", "classées par fréquence d'usage (quotidien, occasionnels, autres)");
+  ok((await p.locator(".carte").count()) === 12, "12 applis sur l'accueil");
+  ok((await p.locator(".carte .nom").allTextContents()).join(",") === "Check,Index,Access,Trame,Linear,Format,Joint,Masse,Membrane,Strate,Maquette,Repère", "classées par fréquence d'usage (quotidien, occasionnels, autres)");
   ok(await p.locator(".carte", { hasText: "Masse" }).getByText("1 en cours").isVisible(), "carte Masse : « 1 en cours »");
   ok((await p.locator(".carte", { hasText: "Strate" }).getAttribute("href")) === "https://outils-hn.github.io/Strate/", "lien Strate");
   ok((await p.locator("#navCompte").textContent()).includes("2"), "menu : 2 retours ouverts");
@@ -228,7 +228,7 @@ try {
   // Compte obligatoire : sans compte, page d'apercu (aucune appli ouvrable, pas de menu ni de recherche)
   p = await page({ connecte: false });
   await p.goto(URL0); await p.waitForLoadState("networkidle"); await p.waitForTimeout(400);
-  ok(await p.locator("#apercu").isVisible() && (await p.locator(".ap-carte").count()) === 11 && !(await p.locator("#applis").isVisible()), "Sans compte : page d'aperçu des 11 applis, aucune appli ouvrable");
+  ok(await p.locator("#apercu").isVisible() && (await p.locator(".ap-carte").count()) === 12 && !(await p.locator("#applis").isVisible()), "Sans compte : page d'aperçu des 12 applis, aucune appli ouvrable");
   ok(!(await p.locator("#nav").isVisible()) && !(await p.locator("#rechercheBtn").isVisible()), "Sans compte : ni menu ni recherche");
   ok((await p.locator(".ap-carte", { hasText: "Index" }).locator("li").count()) === 3, "Aperçu : ce que fait chaque appli (3 points pour Index)");
   ok((await p.locator("#apActions a", { hasText: "Créer un compte" }).getAttribute("href")) === "https://outils-hn.github.io/Index/auth", "Aperçu : lien « Créer un compte »");
@@ -324,7 +324,7 @@ try {
   ok(await p.locator("#apercu").isVisible() && !(await p.locator("#applis").isVisible()), "Déconnexion : retour à la page d'aperçu");
   ok(!(await p.locator("#navTableau").isVisible()), "Tableau de bord : onglet cache sans connexion");
   // Joint (en preparation) : visible seulement pour le concepteur, et le drapeau partage avec les menus des applis retombe a la deconnexion
-  ok((await p.locator(".ap-carte").count()) === 11, "Sans compte : les 11 applis restent présentées dans l'aperçu");
+  ok((await p.locator(".ap-carte").count()) === 12, "Sans compte : les 12 applis restent présentées dans l'aperçu");
   // Compte pas encore valide : ecran d'attente
   const pAtt = await page({ connecte: false });
   await pAtt.goto(URL0); await pAtt.evaluate(() => localStorage.setItem("sb-dtxgvwaqjmmffiiohika-auth-token", JSON.stringify({ access_token: "tok-attente", refresh_token: "ref-x", expires_at: Math.floor(Date.now() / 1000) + 3000, user: { id: "u3", email: "nouveau@exemple.ch" } })));
