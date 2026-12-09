@@ -492,3 +492,6 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   --bruit: .3; --lueur1: rgb(255 140 60 / .3); --lueur2: rgb(110 150 220 / .16); --halo: rgb(232 89 12 / .35); }
 :root:not(.dark) body { background-image: linear-gradient(#D9DEE4, var(--bg) 640px); background-repeat: no-repeat; }
 :root:not(.dark) .carte, :root:not(.dark) .panel, :root:not(.dark) .ap-etapes li, :root:not(.dark) .ap-carte { box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 8px 24px -16px rgb(31 38 50 / .25); }
+
+/* 2.61 : point de soudure au clic, par-dessus la page sans bloquer les clics */
+#soudureClic { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
