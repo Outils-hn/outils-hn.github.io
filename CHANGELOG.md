@@ -2,6 +2,11 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.61 — 9 décembre 2026
+
+- Nouveauté : un petit point de soudure s'allume sous le curseur à chaque clic.
+- Correction : le lien vers Repère menait à une page introuvable.
+
 ## 2.60 — 9 décembre 2026
 
 - Les descriptions des applis tiennent chacune sur une ligne.

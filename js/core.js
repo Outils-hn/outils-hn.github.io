@@ -26,7 +26,7 @@ export const APPLIS = [
     texte: "Poids des éléments de façade.", points: ["Poids à partir des composants", "Bibliothèque de matériaux commune", "Listes de livraison avec poids total"] },
   { nom: "Membrane", role: "Étanchéité", url: "https://outils-hn.github.io/Membrane/", couleur: "#B45309",
     texte: "Membranes d'étanchéité en tronçons.", points: ["Membranes découpées en tronçons", "Quantités de colle", "Bon de commande"] },
-  { nom: "Repère", role: "Synoptique des plans", url: "https://outils-hn.github.io/repere/", couleur: "#C026D3",
+  { nom: "Repère", role: "Synoptique des plans", url: "https://outils-hn.github.io/Repere/", couleur: "#C026D3",
     texte: "Colorier un plan PDF par tâche.", points: ["Une couleur par tâche, en un clic", "« Ce qui reste » : rien d'oublié", "Partagé, le PDF reste chez toi"] },
   { nom: "Strate", role: "Épaisseurs d'isolation", url: "https://outils-hn.github.io/Strate/", couleur: "#D4A20B",
     texte: "Épaisseurs d'isolation à combiner.", points: ["Combinaisons de panneaux isolants", "Pour atteindre l'épaisseur dessinée", "Catalogue commun"] },
