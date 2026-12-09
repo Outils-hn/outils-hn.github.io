@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.62 — 9 décembre 2026
+
+- Nouveauté : le fond acier brossé s'anime doucement, deux lueurs passent lentement sur la tôle (à la place des étincelles).
+
 ## 2.61 — 9 décembre 2026
 
 - Nouveauté : un petit point de soudure s'allume sous le curseur à chaque clic.
