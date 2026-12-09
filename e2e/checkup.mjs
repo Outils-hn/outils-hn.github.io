@@ -343,7 +343,7 @@ try {
   await p.evaluate((u) => localStorage.setItem("sb-dtxgvwaqjmmffiiohika-auth-token", JSON.stringify({ access_token: "tok-vieux", refresh_token: "ref-ok", expires_at: 1000, user: u })), { id: ADMIN.id, email: ADMIN.email });
   await p.reload(); await p.waitForTimeout(800);
   ok(await p.locator("#navTableau").isVisible(), "Tableau de bord : session expirée renouvelée, onglet visible");
-  ok((await p.locator(".carte .nom").allTextContents()).join(",") === "Check,Index,Access,Trame,Linear,Format,Joint,Masse,Membrane,Strate,Maquette", "Concepteur : toutes les cartes dont Maquette ; Joint et Membrane : cartes visibles aussi pour le concepteur");
+  ok((await p.locator(".carte .nom").allTextContents()).join(",") === "Check,Index,Access,Trame,Linear,Format,Joint,Masse,Membrane,Strate,Maquette,Repère", "Concepteur : toutes les cartes dont Repère (apercu) ; Joint et Membrane : cartes visibles aussi pour le concepteur");
   ok((await p.evaluate(() => localStorage.getItem("outils-apercu"))) === "1", "Joint : drapeau d'apercu pose pour les menus des autres applis");
   ok((await p.locator("#nApp option").allTextContents()).includes("Joint"), "Joint : proposé dans le formulaire de retour");
   await p.evaluate(() => localStorage.removeItem("sb-dtxgvwaqjmmffiiohika-auth-token")); await p.reload(); await p.waitForTimeout(400);
