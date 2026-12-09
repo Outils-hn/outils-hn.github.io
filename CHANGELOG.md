@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.60 — 9 décembre 2026
+
+- Les descriptions des applis tiennent chacune sur une ligne.
+
 ## 2.59 — 9 décembre 2026
 
 - Nouveauté : Repère, pour colorier les pièces des plans de coupe par tâche et ne rien oublier, est ouvert à toute l'équipe.
