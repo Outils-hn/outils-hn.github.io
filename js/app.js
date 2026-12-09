@@ -37,7 +37,7 @@ const filtreHist = { tbl: "", corbeille: false };
 const estAdmin = () => role === "administrateur" || role === "concepteur";
 /** Seul le concepteur traite les idees et bugs (statut, reponse, suppression) : c'est lui qui modifie le code. */
 const admin = () => (role === "concepteur" ? { email: lireSession()?.user?.email ?? "" } : null);
-// Applis en apercu (aucune pour l'instant ; champ « apercu: true » dans core.js) : visibles seulement pour le concepteur. Le drapeau est garde dans le navigateur
+// Applis en apercu (Repère pour l'instant ; champ « apercu: true » dans core.js) : visibles seulement pour le concepteur. Le drapeau est garde dans le navigateur
 // (meme site pour toutes les applis) pour que leurs menus montrent aussi l'appli ; il est remis a jour a chaque visite de l'Accueil.
 const CLE_APERCU = "outils-apercu";
 let apercu = false;
@@ -527,6 +527,7 @@ const PICTOS = {
   Trame: '<g fill="#fff" stroke="none"><circle cx="6" cy="6" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="18" cy="6" r="1.7"/><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/><circle cx="6" cy="18" r="1.7"/><circle cx="12" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></g>',
   Linear: '<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M9 9v6M15 9v6"/>',
   Format: '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 11h17M12 11v9.5"/>',
+  "Repère": '<path d="M4 19l5-12 4 8 2-4 4 8"/>',
   Joint: '<rect x="3" y="8" width="6.5" height="8" rx="1"/><rect x="14.5" y="8" width="6.5" height="8" rx="1"/>',
   Masse: '<path d="M6.5 9h11l2 11h-15z"/><circle cx="12" cy="5.8" r="2.3"/>',
   Maquette: '<path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9z"/><path d="M12 12 21 7.5M12 12 3 7.5M12 12v9.5"/>',
