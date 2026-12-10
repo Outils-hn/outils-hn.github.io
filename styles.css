@@ -496,17 +496,6 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 /* 2.61 : point de soudure au clic, par-dessus la page sans bloquer les clics */
 #soudureClic { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
 
-/* 2.62 : fond acier brosse vivant. Deux lueurs (orange et bleue) se promenent lentement sur la tole, comme une lumiere qui tourne. */
-#lueurs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-#lueurs::before, #lueurs::after { content: ""; position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; }
-#lueurs::before { left: -10vmax; top: -25vmax; background: radial-gradient(circle, rgb(255 140 60 / .2), transparent 62%); animation: lueur1 46s ease-in-out infinite alternate; }
-#lueurs::after { right: -15vmax; top: -10vmax; background: radial-gradient(circle, rgb(110 150 220 / .14), transparent 62%); animation: lueur2 58s ease-in-out infinite alternate; }
-:root.dark #lueurs::before { background: radial-gradient(circle, rgb(255 140 60 / .16), transparent 62%); }
-:root.dark #lueurs::after { background: radial-gradient(circle, rgb(110 150 220 / .12), transparent 62%); }
-@keyframes lueur1 { 0% { transform: translate(0, 0); } 50% { transform: translate(45vw, 18vh); } 100% { transform: translate(15vw, 40vh); } }
-@keyframes lueur2 { 0% { transform: translate(0, 0); } 50% { transform: translate(-40vw, 25vh); } 100% { transform: translate(-15vw, 5vh); } }
-@media (prefers-reduced-motion: reduce) { #lueurs::before, #lueurs::after { animation: none; } }
-
 /* 2.64 : l'acier brosse est une texture calculee (js/acier.js), sans mosaique, qui defile lentement vers la gauche */
 body::before { display: none; }
 #acier { position: fixed; top: 0; left: 0; height: 100vh; width: calc(100vw + var(--periode, 2048px)); pointer-events: none; z-index: 0;
