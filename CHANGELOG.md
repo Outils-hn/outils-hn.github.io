@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.64 — 10 décembre 2026
+
+- Correction : le fond acier brossé n'est plus fait de carreaux qui se répètent, et son défilement se voit vraiment.
+
 ## 2.63 — 10 décembre 2026
 
 - Nouveauté : l'acier brossé du fond défile lentement, comme un profilé qui passe sur le banc d'usinage.
