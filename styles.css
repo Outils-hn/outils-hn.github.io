@@ -405,17 +405,17 @@ body::after { background: radial-gradient(ellipse 50% 60% at 50% 40%, var(--lueu
   background-size: 55% 100%, 45% 100%; mix-blend-mode: screen; animation: derive 30s ease-in-out infinite alternate; }
 :root:not(.dark) body::after { mix-blend-mode: multiply; opacity: .8; }
 .topbar, main, footer { position: relative; z-index: 1; }
-.topbar { background: color-mix(in oklab, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--verre-bord); }
+.topbar { background: color-mix(in oklab, var(--bg) 92%, transparent); border-bottom: 1px solid var(--verre-bord); }
 .brand h1 { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
 .brand svg { border-radius: 5.5px; box-shadow: 0 0 0 1px var(--verre-bord); }
 :root.dark .brand svg > rect:first-child { fill: #1D222A; }
 .nav:hover { color: var(--ink); }
 .nav[aria-current="page"] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent-vif); }
-.btn { border-radius: 12px; background: var(--verre); border-color: var(--verre-bord); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color .2s, transform .2s; }
+.btn { border-radius: 12px; background: var(--verre); border-color: var(--verre-bord); transition: border-color .2s, transform .2s; }
 .btn:hover { background: var(--verre); border-color: var(--halo); }
 .btn.primaire { background: linear-gradient(180deg, #FFA468, #FF7A2E); border-color: transparent; color: #1A0F08; font-weight: 600; box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 10px 28px -12px rgb(255 122 46 / .7); }
 .btn.primaire:hover { opacity: 1; transform: translateY(-1px); }
-.panel { background: var(--verre); border-color: var(--verre-bord); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.panel { background: var(--verre); border-color: var(--verre-bord); }
 .segment button[aria-pressed="true"] { background: var(--muted-bg); }
 
 /* Titres : serif, un mot en italique orange */
@@ -431,7 +431,7 @@ h2 em { font-style: italic; color: var(--accent); }
 /* Cadres « plan » supprimes : la page respire */
 #applis, #apercu { border: 0; box-shadow: none; background: none; padding: 32px 0 36px; }
 #apercu { padding-top: 48px; }
-.ap-etapes li, .ap-carte, .carte { background: var(--verre); border: 1px solid var(--verre-bord); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.ap-etapes li, .ap-carte, .carte { background: var(--verre); border: 1px solid var(--verre-bord); }
 .carte.grande, .carte.petite, .ap-carte, .ap-etapes li { border-radius: 20px; }
 .carte, .ap-carte { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s, background .35s; }
 .carte:hover, .ap-carte:hover { transform: translateY(-4px); border-color: var(--halo); box-shadow: 0 18px 50px -22px var(--halo); background: radial-gradient(420px circle at 20% 0%, color-mix(in oklab, var(--accent-vif) 14%, transparent), var(--verre) 70%); }
@@ -494,8 +494,10 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 /* 2.64 : l'acier brosse est une texture calculee (js/acier.js), sans mosaique, qui defile lentement vers la gauche */
 body::before { display: none; }
-#acier { position: fixed; top: 0; left: 0; height: 100vh; width: calc(100vw + var(--periode, 2048px)); pointer-events: none; z-index: 0;
+#acier { position: fixed; top: 0; left: 0; height: 100vh; width: 100vw; pointer-events: none; z-index: 0;
   background-repeat: repeat-x; background-size: var(--periode, 2048px) 100%;
   -webkit-mask-image: linear-gradient(#000 30%, transparent 95%); mask-image: linear-gradient(#000 30%, transparent 95%);
   }
 /* 2.66 : le defilement ralentissait la page, l'acier brosse est maintenant fixe */
+
+/* 2.69 : plus de flou derriere les cartes et boutons (backdrop-filter) : il ralentissait le defilement de la page */
