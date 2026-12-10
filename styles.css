@@ -501,6 +501,5 @@ body::before { display: none; }
 #acier { position: fixed; top: 0; left: 0; height: 100vh; width: calc(100vw + var(--periode, 2048px)); pointer-events: none; z-index: 0;
   background-repeat: repeat-x; background-size: var(--periode, 2048px) 100%;
   -webkit-mask-image: linear-gradient(#000 30%, transparent 95%); mask-image: linear-gradient(#000 30%, transparent 95%);
-  animation: defile-acier var(--duree, 93s) linear infinite; will-change: transform; }
-@keyframes defile-acier { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--periode, 2048px))); } }
-@media (prefers-reduced-motion: reduce) { #acier { animation: none; } }
+  }
+/* 2.66 : le defilement ralentissait la page, l'acier brosse est maintenant fixe */
