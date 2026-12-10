@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.69 — 10 décembre 2026
+
+- Nouveauté : la page garde sa mise en page actuelle mais devient plus fluide : le flou en verre derrière les cartes, les boutons et le bandeau est retiré, ainsi que la partie de l'acier qui dépassait de l'écran.
+
 ## 2.68 — 10 décembre 2026
 
 - Nouveauté : l'ancien style de l'Accueil (avant l'acier brossé) est disponible à l'adresse /ancien/ pour comparer la fluidité. Rien ne change sur la page habituelle.
