@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.67 — 10 décembre 2026
+
+- Nouveauté : j'ai retiré le point de soudure au clic, qui ralentissait la page. Il n'y a plus aucune animation sur le fond.
+
 ## 2.66 — 10 décembre 2026
 
 - Nouveauté : l'acier brossé du fond ne défile plus, car cela ralentissait la page. Le fond reste le même, mais immobile.

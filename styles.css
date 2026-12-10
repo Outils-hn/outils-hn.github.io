@@ -473,8 +473,6 @@ body::after { background-size: 100% 100%, 100% 100%; animation: none; mix-blend-
 /* 2.54 : le brossé est une petite tuile qui se répète (au lieu d'une grande image étirée, que certains écrans découpaient en bande) */
 body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.7' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .72 0 0 0 0 .78 0 0 0 0 .86 0 0 0 1.1 -.4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 512px 512px repeat; }
 
-/* 2.55 : points de soudure animes dans le fond (js/soudure.js) */
-#soudure { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
 
 /* 2.56 : « Autres outils » : cartes sans description, et derniere ligne centree */
 #applis .lignes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -493,8 +491,6 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 :root:not(.dark) body { background-image: linear-gradient(#D9DEE4, var(--bg) 640px); background-repeat: no-repeat; }
 :root:not(.dark) .carte, :root:not(.dark) .panel, :root:not(.dark) .ap-etapes li, :root:not(.dark) .ap-carte { box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 8px 24px -16px rgb(31 38 50 / .25); }
 
-/* 2.61 : point de soudure au clic, par-dessus la page sans bloquer les clics */
-#soudureClic { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
 
 /* 2.64 : l'acier brosse est une texture calculee (js/acier.js), sans mosaique, qui defile lentement vers la gauche */
 body::before { display: none; }
