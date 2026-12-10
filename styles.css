@@ -506,3 +506,9 @@ body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 @keyframes lueur1 { 0% { transform: translate(0, 0); } 50% { transform: translate(45vw, 18vh); } 100% { transform: translate(15vw, 40vh); } }
 @keyframes lueur2 { 0% { transform: translate(0, 0); } 50% { transform: translate(-40vw, 25vh); } 100% { transform: translate(-15vw, 5vh); } }
 @media (prefers-reduced-motion: reduce) { #lueurs::before, #lueurs::after { animation: none; } }
+
+/* 2.63 : l'acier brosse defile lentement vers la gauche, comme un profile qui passe sur le banc d'usinage.
+   Couche plus large d'une tuile (512 px) deplacee d'une tuile en boucle : raccord invisible, anime par la carte graphique. */
+body::before { right: -512px; animation: defile-acier 36s linear infinite; will-change: transform; }
+@keyframes defile-acier { from { transform: translateX(0); } to { transform: translateX(-512px); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
