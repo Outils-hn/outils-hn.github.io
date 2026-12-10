@@ -37,7 +37,7 @@ if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (eclairs.length || etincelles.length) requestAnimationFrame(image); else { anim = false; ctx.clearRect(0, 0, L, H); }
   }
   function suite(delai) { clearTimeout(minuterie); minuterie = setTimeout(() => { if (!document.hidden) { point(); if (Math.random() < .3) setTimeout(point, al(120, 350)); } suite(al(1500, 4200)); }, delai); }
-  // (2.62) plus d'etincelles de fond : remplacees par les lueurs sur l'acier brosse (styles.css) ; on garde le point de soudure au clic
+  // (2.62) plus d'etincelles de fond : remplacees par le fond acier brosse (styles.css) ; on garde le point de soudure au clic
 
   // Au clic : un petit point de soudure sous le curseur (anneau qui s'ouvre + gerbe d'etincelles), au-dessus de la page
   const cc = document.createElement("canvas");

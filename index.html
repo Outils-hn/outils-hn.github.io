@@ -11,14 +11,13 @@
   try { if ((localStorage.getItem("outils-theme") || localStorage.getItem("accueil-theme")) === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
 </script>
 <link rel="preload" href="fonts/Geist-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2.64">
+<link rel="stylesheet" href="styles.css?v=2.65">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <canvas id="soudure" aria-hidden="true"></canvas>
 <div id="acier" aria-hidden="true"></div>
-<div id="lueurs" aria-hidden="true"></div>
 <div class="bandeau" aria-hidden="true"></div>
 <header class="topbar">
   <div class="in">
@@ -163,7 +162,7 @@
 </main>
 
 <footer>
-  Accueil v2.64 · <button type="button" id="aproposBtn">À propos</button> · 2026
+  Accueil v2.65 · <button type="button" id="aproposBtn">À propos</button> · 2026
 </footer>
 
 <!-- Nouveau retour -->
@@ -296,8 +295,8 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="js/soudure.js?v=2.64" defer></script>
-<script src="js/acier.js?v=2.64" defer></script>
-<script type="module" src="js/app.js?v=2.64"></script>
+<script src="js/soudure.js?v=2.65" defer></script>
+<script src="js/acier.js?v=2.65" defer></script>
+<script type="module" src="js/app.js?v=2.65"></script>
 </body>
 </html>

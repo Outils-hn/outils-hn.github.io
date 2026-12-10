@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.65 — 10 décembre 2026
+
+- Nouveauté : j'ai retiré les deux lueurs orange et bleue qui bougeaient sur le fond, pour alléger l'écran. L'acier brossé qui défile reste.
+
 ## 2.64 — 10 décembre 2026
 
 - Correction : le fond acier brossé n'est plus fait de carreaux qui se répètent, et son défilement se voit vraiment.
