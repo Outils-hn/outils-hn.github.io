@@ -11,7 +11,7 @@
   try { if ((localStorage.getItem("outils-theme") || localStorage.getItem("accueil-theme")) === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
 </script>
 <link rel="preload" href="fonts/Geist-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2.71">
+<link rel="stylesheet" href="styles.css?v=2.72">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -31,8 +31,8 @@
       <a href="#nouveautes" class="nav" data-nav="nouveautes">Nouveautés</a>
       <a href="#tableau" class="nav" data-nav="tableau" id="navTableau" hidden>Tableau de bord <span class="compte" id="navAttente"></span></a>
     </nav>
-    <span class="etat-compte" id="etatCompte"></span>
     <button class="btn" id="rechercheBtn" type="button" aria-label="Rechercher (Ctrl+K)" title="Rechercher (Ctrl+K)">Rechercher <kbd>Ctrl K</kbd></button>
+    <span class="etat-compte" id="etatCompte"></span>
     <button class="btn" id="compteBtn" type="button">Se connecter</button>
     <button class="icone" id="themeBtn" type="button" aria-label="Basculer le thème">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -50,7 +50,7 @@
       <div class="ap-actions" id="apActions"></div>
     </div>
     <ol class="ap-etapes" id="apEtapes">
-      <li><b>1</b><span>Créez votre compte</span></li>
+      <li><b>1</b><span>Crée ton compte</span></li>
       <li><b>2</b><span>Un administrateur le valide</span></li>
       <li><b>3</b><span>Toutes les applis s'ouvrent</span></li>
     </ol>
@@ -161,7 +161,7 @@
 </main>
 
 <footer>
-  Accueil v2.71 · <button type="button" id="aproposBtn">À propos</button> · 2026
+  Accueil v2.72 · <button type="button" id="aproposBtn">À propos</button> · 2026
 </footer>
 
 <!-- Nouveau retour -->
@@ -178,10 +178,10 @@
     <div id="similaires" class="similaires" hidden></div>
     <label class="bloc">Description
       <textarea name="texte" class="champ" rows="5" required minlength="5" maxlength="2000" id="nTexte"
-        placeholder="Ce que vous aimeriez, ou ce qui ne marche pas : ce que vous faisiez, ce qui s'est passé." aria-describedby="nCompteur"></textarea>
+        placeholder="Ce que tu aimerais, ou ce qui ne marche pas : ce que tu faisais, ce qui s'est passé." aria-describedby="nCompteur"></textarea>
     </label>
     <span class="compteur" id="nCompteur">0 / 2'000</span>
-    <label class="bloc">Votre prénom <span class="aide">(facultatif, visible par tous)</span>
+    <label class="bloc">Ton prénom <span class="aide">(facultatif, visible par tous)</span>
       <input name="nom" class="champ" maxlength="60" id="nNom" autocomplete="given-name">
     </label>
     <!-- Champ piege : invisible pour les personnes, rempli par les robots -->
@@ -199,17 +199,17 @@
 <dialog id="dRecherche" class="recherche" aria-label="Recherche">
   <input id="rQ" class="champ" type="search" placeholder="Rechercher une appli, une fiche, une note…" role="combobox" aria-expanded="true" aria-controls="rListe" aria-autocomplete="list" autocomplete="off" aria-label="Rechercher">
   <ul id="rListe" role="listbox" aria-label="Résultats"></ul>
-  <p class="recherche-aide" id="rAide">Tapez pour chercher · ↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer</p>
+  <p class="recherche-aide" id="rAide">Tape pour chercher · ↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer</p>
 </dialog>
 
 <dialog id="dConnexion" aria-labelledby="dc-titre">
   <form id="formConnexion" method="dialog">
     <h3 id="dc-titre">Connexion</h3>
-    <p class="aide">Votre compte, valable dans toutes les applis.</p>
+    <p class="aide">Ton compte, valable dans toutes les applis.</p>
     <label class="bloc">Identifiant ou e-mail <input name="email" type="text" class="champ" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. j.dupont" required></label>
     <label class="bloc">Mot de passe <input name="mdp" type="password" class="champ" autocomplete="current-password" required></label>
     <p class="erreur" id="cErreur" role="alert"></p>
-    <p class="aide">Mot de passe oublié ? Demandez à Hugo : il vous donne un mot de passe provisoire, même si votre adresse est inventée.<br>Pas encore de compte ? Demandez à Hugo de vous créer un identifiant, ou <a href="https://outils-hn.github.io/Index/auth">créez-le vous-même</a> (une adresse inventée suffit).</p>
+    <p class="aide">Mot de passe oublié ? Demande à Hugo : il te donne un mot de passe provisoire, même si ton adresse est inventée.<br>Pas encore de compte ? Demande à Hugo de te créer un identifiant, ou <a href="https://outils-hn.github.io/Index/auth">crée-le toi-même</a> (une adresse inventée suffit).</p>
     <div class="actions">
       <button type="button" class="btn" data-fermer>Annuler</button>
       <button type="submit" class="btn primaire">Se connecter</button>
@@ -220,15 +220,15 @@
 <!-- Premiere connexion d'un compte collegue : choisir son mot de passe (et son nom) -->
 <dialog id="dPremiere" aria-labelledby="dp-titre">
   <form id="formPremiere" method="dialog">
-    <h3 id="dp-titre">Bienvenue ! Choisissez votre mot de passe</h3>
-    <p class="aide">Vous vous êtes connecté avec un mot de passe provisoire. Choisissez le vôtre : c'est lui que vous utiliserez dans toutes les applis.</p>
+    <h3 id="dp-titre">Bienvenue ! Choisis ton mot de passe</h3>
+    <p class="aide">Tu t'es connecté avec un mot de passe provisoire. Choisis le tien : c'est lui que tu utiliseras dans toutes les applis.</p>
     <div class="deux">
       <label class="bloc">Prénom <input name="prenom" class="champ" autocomplete="given-name" maxlength="60"></label>
       <label class="bloc">Nom <input name="nom" class="champ" autocomplete="family-name" maxlength="60"></label>
     </div>
     <label class="bloc">Nouveau mot de passe <input name="mdp" type="password" class="champ" autocomplete="new-password" minlength="6" required></label>
-    <label class="bloc">Retapez-le <input name="mdp2" type="password" class="champ" autocomplete="new-password" minlength="6" required></label>
-    <p class="aide">6 caractères minimum. Évitez un mot de passe que vous utilisez déjà ailleurs.</p>
+    <label class="bloc">Retape-le <input name="mdp2" type="password" class="champ" autocomplete="new-password" minlength="6" required></label>
+    <p class="aide">6 caractères minimum. Évite un mot de passe que tu utilises déjà ailleurs.</p>
     <p class="erreur" id="pErreur" role="alert"></p>
     <div class="actions">
       <button type="button" class="btn" id="pDeconnexion">Se déconnecter</button>
@@ -243,7 +243,7 @@
     <h3 id="dm-titre">Mot de passe provisoire</h3>
     <p class="aide" id="mQui"></p>
     <label class="bloc">Mot de passe provisoire <input name="mdp" class="champ" autocomplete="off" spellcheck="false" minlength="6" required></label>
-    <p class="aide">Donnez-le à la personne : à sa prochaine connexion, elle devra choisir son propre mot de passe.</p>
+    <p class="aide">Donne-le à la personne : à sa prochaine connexion, elle devra choisir son propre mot de passe.</p>
     <p class="erreur" id="mErreur" role="alert"></p>
     <div class="actions">
       <button type="button" class="btn" data-fermer>Annuler</button>
@@ -286,7 +286,7 @@
 <dialog id="dApropos" aria-labelledby="da-titre">
   <form method="dialog">
     <h3 id="da-titre" class="petit">À propos</h3>
-    <p class="gros">Accueil <span class="aide">Version 2.71</span></p>
+    <p class="gros">Accueil <span class="aide">Version 2.72</span></p>
     <p>Conçu et développé par Hugo N.</p>
     <p class="aide">Point d'entrée des outils du bureau d'études façade, et suivi des idées et bugs signalés par l'équipe.</p>
     <div class="actions"><button class="btn primaire">Fermer</button></div>
@@ -295,6 +295,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script type="module" src="js/app.js?v=2.71"></script>
+<script type="module" src="js/app.js?v=2.72"></script>
 </body>
 </html>

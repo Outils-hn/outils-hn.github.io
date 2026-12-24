@@ -543,7 +543,7 @@ function rendreApercu(acces) {
   const attente = acces === "attente";
   $("#apercu").classList.toggle("attente", attente);
   $("#apLead").textContent = attente
-    ? `Votre compte${s ? ` (${identifiantEquipe(s.user?.email) ?? s.user?.email ?? ""})` : ""} attend la validation d'un administrateur. Dès qu'il est validé, rechargez la page : toutes les applis s'ouvriront.`
+    ? `Ton compte${s ? ` (${identifiantEquipe(s.user?.email) ?? s.user?.email ?? ""})` : ""} attend la validation d'un administrateur. Dès qu'il est validé, recharge la page : toutes les applis s'ouvriront.`
     : "Fiches techniques, notes d'équipe, débits et calculs du quotidien, réunis au même endroit. L'accès se fait avec un compte de l'équipe.";
   $("#apActions").innerHTML = attente
     ? `<button type="button" class="btn primaire" data-ap="recharger">Recharger</button><button type="button" class="btn" data-ap="deconnexion">Se déconnecter</button>`
@@ -571,13 +571,13 @@ function rendreApplis() {
   const trouver = (nom) => vis.find((a) => a.nom === nom);
   const signaux = (a) => {
     const ouverts = retours.filter((r) => r.app === a.nom && !termine(r)).length;
-    return `${journaux[a.nom] ? `<span class="version" title="Version actuelle de ${esc(a.nom)}">v${esc(journaux[a.nom][0].version)}</span>` : ""}${ouverts ? `<span class="signal" title="Idées et bugs en cours pour ${esc(a.nom)}">${ouverts} en cours</span>` : ""}${a.nom === "Check" && pourMoi ? `<span class="signal moi" title="Notes qui vous sont confiées, à traiter dans Check">${pourMoi} pour moi</span>` : ""}`;
+    return `${journaux[a.nom] ? `<span class="version" title="Version actuelle de ${esc(a.nom)}">v${esc(journaux[a.nom][0].version)}</span>` : ""}${ouverts ? `<span class="signal" title="Idées et bugs en cours pour ${esc(a.nom)}">${ouverts} en cours</span>` : ""}${a.nom === "Check" && pourMoi ? `<span class="signal moi" title="Notes qui te sont confiées, à traiter dans Check">${pourMoi} pour moi</span>` : ""}`;
   };
   // Logo : pictogramme blanc sur une pastille de la couleur de l'appli
   const logo = (a, cls) => `<span class="logo ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICTOS[a.nom] ?? ""}</svg></span>`;
   // Les trois applis du quotidien : une grande carte (la premiere) et deux petites a cote
   const carte = (a, cls, rang) => {
-    const moi = a.nom === "Check" && pourMoi ? `<span class="signal moi" title="Notes qui vous sont confiées, à traiter dans Check">${pourMoi} pour moi</span>` : "";
+    const moi = a.nom === "Check" && pourMoi ? `<span class="signal moi" title="Notes qui te sont confiées, à traiter dans Check">${pourMoi} pour moi</span>` : "";
     const ver = journaux[a.nom] ? `<span class="version" title="Version actuelle de ${esc(a.nom)}">v${esc(journaux[a.nom][0].version)}</span>` : "";
     const ouverts = retours.filter((r) => r.app === a.nom && !termine(r)).length;
     const enCours = ouverts ? `<span class="signal" title="Idées et bugs en cours pour ${esc(a.nom)}">${ouverts} en cours</span>` : "";
@@ -603,7 +603,7 @@ function rendreRetours() {
     $("#resume").textContent = "";
     liste.innerHTML = `<li class="vide">${erreurChargement === "pas-prete"
       ? "La base n'est pas encore préparée : lancer <code>supabase/retours.sql</code> dans le projet Supabase d'Index."
-      : "Base injoignable : vérifiez la connexion puis rechargez la page."}</li>`;
+      : "Base injoignable : vérifie la connexion puis recharge la page."}</li>`;
     return;
   }
   const c = compter(retours);
@@ -706,7 +706,7 @@ function similaires() {
   const ouverts = retours.filter((r) => r.app === app && !termine(r)).sort((a, b) => b.moi_aussi - a.moi_aussi).slice(0, 4);
   const bloc = $("#similaires");
   bloc.hidden = !ouverts.length;
-  bloc.innerHTML = ouverts.length ? `<p>Déjà signalé pour ${esc(app)} : si c'est la même chose, cliquez plutôt sur « Moi aussi ».</p><ul>${ouverts.map((r) => `<li>${TYPES[r.type]} · ${esc(r.texte.length > 90 ? r.texte.slice(0, 90) + "…" : r.texte)}</li>`).join("")}</ul>` : "";
+  bloc.innerHTML = ouverts.length ? `<p>Déjà signalé pour ${esc(app)} : si c'est la même chose, clique plutôt sur « Moi aussi ».</p><ul>${ouverts.map((r) => `<li>${TYPES[r.type]} · ${esc(r.texte.length > 90 ? r.texte.slice(0, 90) + "…" : r.texte)}</li>`).join("")}</ul>` : "";
 }
 function contexte() {
   const app = $("#nApp").value;
@@ -735,7 +735,7 @@ $("#nTexte").addEventListener("input", () => { compteur(); $("#nErreur").textCon
 // Description trop courte : message sous le formulaire (au lieu de la seule bulle du navigateur)
 $("#nTexte").addEventListener("invalid", (e) => {
   e.preventDefault();
-  $("#nErreur").textContent = `Décrivez un peu plus : au moins ${e.target.minLength} caractères.`;
+  $("#nErreur").textContent = `Décris un peu plus : au moins ${e.target.minLength} caractères.`;
   e.target.focus();
 });
 $("#nouveauBtn").addEventListener("click", () => ouvrirNouveau({ app: filtres.app !== "toutes" ? filtres.app : undefined }));
@@ -755,11 +755,11 @@ $("#formNouveau").addEventListener("submit", async (e) => {
     if (!r?.ok) { $("#nErreur").textContent = r?.error || "Envoi refusé."; return; }
     try { localStorage.setItem("accueil-prenom", corps.nom); } catch { /* stockage bloque */ }
     dN.close();
-    toast("Merci ! Votre retour est enregistré.");
+    toast("Merci ! Ton retour est enregistré.");
     filtres.app = app; $("#fApp").value = app;
     await charger();
   } catch (err) {
-    $("#nErreur").textContent = horsLigne(err) ? "Base injoignable : vérifiez la connexion, rien n'a été envoyé." : "Erreur : " + err.message;
+    $("#nErreur").textContent = horsLigne(err) ? "Base injoignable : vérifie la connexion, rien n'a été envoyé." : "Erreur : " + err.message;
   } finally { $("#nEnvoyer").disabled = false; }
 });
 
@@ -822,11 +822,11 @@ $("#formPremiere").addEventListener("submit", async (e) => {
     const u = await api("/auth/v1/user", { methode: "PUT", corps: { password: mdp, ...(donnees ? { data: donnees } : {}) }, jeton: s.access_token });
     await rpc("premiere_connexion_faite", { _prenom: prenom, _nom: nom }, s.access_token);
     if (u?.id) ecrireSession({ ...lireSession(), user: u });
-    dP.close(); toast("C'est fait ! Votre mot de passe est enregistré."); versPageApplis(); majCompte();
+    dP.close(); toast("C'est fait ! Ton mot de passe est enregistré."); versPageApplis(); majCompte();
   } catch (x) {
-    err.textContent = /same_password|different from the old/i.test(`${x.data?.error_code ?? ""} ${x.message}`) ? "Choisissez un mot de passe différent du provisoire."
-      : /weak|short|characters/i.test(x.message) ? "Mot de passe trop simple : allongez-le ou ajoutez des chiffres."
-      : horsLigne(x) ? "Base injoignable : réessayez dans un instant." : "Erreur : " + x.message;
+    err.textContent = /same_password|different from the old/i.test(`${x.data?.error_code ?? ""} ${x.message}`) ? "Choisis un mot de passe différent du provisoire."
+      : /weak|short|characters/i.test(x.message) ? "Mot de passe trop simple : allonge-le ou ajoute des chiffres."
+      : horsLigne(x) ? "Base injoignable : réessaie dans un instant." : "Erreur : " + x.message;
   } finally { $("#pValider").disabled = false; }
 });
 
@@ -849,7 +849,7 @@ $("#formMdp").addEventListener("submit", async (e) => {
     await rpc("reinitialiser_mdp", { _id: c.id, _mdp: mdp }, (await sessionFraiche())?.access_token);
     dM.close(); toast(`Mot de passe provisoire de ${nomCompte(c)} : ${mdp}`);
   } catch (x) {
-    $("#mErreur").textContent = /reinitialiser_mdp|PGRST202|does not exist/i.test(x.message) ? "La base n'est pas encore prête : lancez supabase/comptes-equipe.sql dans Supabase." : horsLigne(x) ? "Base injoignable." : x.message;
+    $("#mErreur").textContent = /reinitialiser_mdp|PGRST202|does not exist/i.test(x.message) ? "La base n'est pas encore prête : lance supabase/comptes-equipe.sql dans Supabase." : horsLigne(x) ? "Base injoignable." : x.message;
   }
 });
 
@@ -889,8 +889,13 @@ dT.addEventListener("close", () => { confirmerSuppression = false; $("#tSupprime
 // ---------- Divers ----------
 document.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 $("#aproposBtn").addEventListener("click", () => $("#dApropos").showModal());
+// Icone du bouton : le theme obtenu en cliquant (clair : lune, sombre : soleil), comme dans les autres applis
+const LUNE = $("#themeBtn").innerHTML;
+const SOLEIL = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const iconeTheme = () => { $("#themeBtn").innerHTML = document.documentElement.classList.contains("dark") ? SOLEIL : LUNE; };
+iconeTheme();
 $("#themeBtn").addEventListener("click", () => {
-  const sombre = document.documentElement.classList.toggle("dark");
+  const sombre = document.documentElement.classList.toggle("dark"); iconeTheme();
   // « outils-theme » : reglage commun a toutes les applis (meme site) ; « accueil-theme » : l'ancienne cle, gardee
   try { localStorage.setItem("accueil-theme", sombre ? "dark" : "light"); localStorage.setItem("outils-theme", sombre ? "dark" : "light"); } catch { /* bloque */ }
 });
@@ -921,7 +926,7 @@ let rNo = 0; // pour ignorer les reponses d'une frappe depassee
 
 function rendreResultats() {
   const q = rQ.value.trim();
-  $("#rAide").textContent = !q ? "Tapez pour chercher · ↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer" : rResultats.length ? `${rResultats.length} résultat${rResultats.length > 1 ? "s" : ""}` : "Aucun résultat.";
+  $("#rAide").textContent = !q ? "Tape pour chercher · ↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer" : rResultats.length ? `${rResultats.length} résultat${rResultats.length > 1 ? "s" : ""}` : "Aucun résultat.";
   let groupe = "";
   rListe.innerHTML = rResultats.map((r, i) => {
     const entete = r.groupe !== groupe ? `<li class="r-groupe" role="presentation">${esc(r.groupe)}</li>` : "";
