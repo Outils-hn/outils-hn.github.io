@@ -2,6 +2,10 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.71 — 24 décembre 2026
+
+- Nouveauté : la fenêtre « À propos » affiche le bon numéro de version.
+
 ## 2.70 — 16 décembre 2026
 
 - Nouveauté : retour au visuel d'avant (fond uni, grille papier, cadres et coins colorés, cartes pleines), avec la mise en page actuelle. La page est plus fluide : plus de verre ni de fond acier.

@@ -11,7 +11,7 @@
   try { if ((localStorage.getItem("outils-theme") || localStorage.getItem("accueil-theme")) === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
 </script>
 <link rel="preload" href="fonts/Geist-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2.70">
+<link rel="stylesheet" href="styles.css?v=2.71">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -161,7 +161,7 @@
 </main>
 
 <footer>
-  Accueil v2.70 · <button type="button" id="aproposBtn">À propos</button> · 2026
+  Accueil v2.71 · <button type="button" id="aproposBtn">À propos</button> · 2026
 </footer>
 
 <!-- Nouveau retour -->
@@ -283,10 +283,10 @@
   </form>
 </dialog>
 
-<dialog id="dApropos" aria-labelledby="dp-titre">
+<dialog id="dApropos" aria-labelledby="da-titre">
   <form method="dialog">
-    <h3 id="dp-titre" class="petit">À propos</h3>
-    <p class="gros">Accueil <span class="aide">Version 2.11</span></p>
+    <h3 id="da-titre" class="petit">À propos</h3>
+    <p class="gros">Accueil <span class="aide">Version 2.71</span></p>
     <p>Conçu et développé par Hugo N.</p>
     <p class="aide">Point d'entrée des outils du bureau d'études façade, et suivi des idées et bugs signalés par l'équipe.</p>
     <div class="actions"><button class="btn primaire">Fermer</button></div>
@@ -295,6 +295,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script type="module" src="js/app.js?v=2.70"></script>
+<script type="module" src="js/app.js?v=2.71"></script>
 </body>
 </html>
