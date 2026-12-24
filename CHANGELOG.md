@@ -2,6 +2,11 @@
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », écrite en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil. Les versions sans cette puce (travail technique) n'y apparaissent pas.
 
+## 2.72 — 24 décembre 2026
+
+- Nouveauté : l'appli te tutoie partout, comme les autres.
+- Nouveauté : en haut à droite, les boutons sont dans le même ordre partout (Rechercher, ton nom, Se déconnecter, thème), et l'icône du thème montre celui que tu obtiens en cliquant.
+
 ## 2.71 — 24 décembre 2026
 
 - Nouveauté : la fenêtre « À propos » affiche le bon numéro de version.

@@ -108,7 +108,7 @@ async function brancher(ctx) {
     if (u.pathname === "/rest/v1/rpc/is_admin") return json(tok === "tok-admin");
     if (u.pathname === "/rest/v1/rpc/retour_envoyer") {
       const p = corps.p; etat.envois.push(p);
-      if ((p.texte || "").length < 5) return json({ ok: false, error: "Décrivez un peu plus (5 caractères au moins)." });
+      if ((p.texte || "").length < 5) return json({ ok: false, error: "Décris un peu plus (5 caractères au moins)." });
       const x = { id: `n${etat.envois.length}`, statut: "nouveau", reponse: "", moi_aussi: 0, created_at: new Date().toISOString(), ...p };
       etat.retours.unshift(x); return json({ ok: true, id: x.id });
     }
@@ -371,7 +371,7 @@ try {
   await pj.locator("#compteBtn").click();
   await pj.locator("#formConnexion [name=email]").fill("Jean.Dupont"); await pj.locator("#formConnexion [name=mdp]").fill("facade-27");
   await pj.locator("#formConnexion button[type=submit]").click(); await pj.waitForTimeout(1200);
-  ok(await pj.locator("#dPremiere").evaluate((d) => d.open), "Collègue : connexion par identifiant, puis fenêtre « Choisissez votre mot de passe »");
+  ok(await pj.locator("#dPremiere").evaluate((d) => d.open), "Collègue : connexion par identifiant, puis fenêtre « Choisis ton mot de passe »");
   await pj.keyboard.press("Escape"); await pj.waitForTimeout(200);
   ok(await pj.locator("#dPremiere").evaluate((d) => d.open), "Collègue : Échap ne permet pas de sauter l'étape");
   await shot(pj, "06-premiere-connexion");
